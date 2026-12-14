@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these mathematical models or manuscripts, please cite them as below."
+title: "Pure-Mathematics-Research: Formal Mathematical Papers by Lenin Raúl Cuellar García"
+authors:
+  - family-names: "Cuellar García"
+    given-names: "Lenin Raúl"
+    orcid: "https://orcid.org"
+type: software
+version: 1.0.0
+date-released: 2026-12-14
+url: "https://github.com"
+license: CC-BY-NC-ND-4.0
+keywords:
+  - complex analysis
+  - analytic number theory
+  - integral operators
+  - Hadamard regularization
+  
