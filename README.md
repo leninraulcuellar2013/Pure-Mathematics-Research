@@ -19,14 +19,14 @@ Welcome to the official repository of formal mathematical papers introducing new
 * **Spanish Title:** *Sobre el Operador Integral Sigma: Refinamiento Dinámico de Particiones sin Contracción Escalar*
 * **MSC 2020:** 26A42, 28A25, 46E15, 06B23
 * **Key Result:** Defines the non-contractive Sigma Integral operator (∑_a^b) over ℬ([a, b]), proving via elementary number theory that the exact number of internal transition cuts between uniform partitions of orders n₁, n₂ is κ = n₁ + n₂ − gcd(n₁, n₂) − 1 and establishing asymptotic consistency toward the Riemann integral under the trace functional Tr.
-* **Links:** https://doi.org/10.5281/zenodo.24851427
+* **Links:** https://doi.org/10.5281/zenodo.25016271
 
 ### 3. Integral Reduction of a Prime-Power Weighted Dirichlet Series
 * **English Title:** *On the Integral Reduction of a Prime-Power Weighted Dirichlet Series*
 * **Spanish Title:** *Sobre la reducción integral de una serie de Dirichlet ponderada por potencias de primos*
 * **MSC 2020:** 11M41, 11A25, 11M06, 33B30
 * **Key Result:** Establishes an exact integral representation in Re(s) > 1 for Dirichlet series modulated by prime multiplicity (Ω(n))ᵅ, continuously interpolating between −ζ′(s)/ζ(s) as α → 0⁺ and −P′(s) as α → +∞, while deriving an exact Euler-Mascheroni (γ) identity via parametric differentiation.
-* **Links:** https://doi.org
+* **Links:** https://doi.org/10.5281/zenodo.24851427
 
 ---
 
