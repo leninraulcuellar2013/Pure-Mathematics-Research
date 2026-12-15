@@ -28,6 +28,12 @@ Welcome to the official repository of formal mathematical papers introducing new
 * **Key Result:** Establishes an exact integral representation in Re(s) > 1 for Dirichlet series modulated by prime multiplicity (Ω(n))ᵅ, continuously interpolating between −ζ′(s)/ζ(s) as α → 0⁺ and −P′(s) as α → +∞, while deriving an exact Euler-Mascheroni (γ) identity via parametric differentiation.
 * **Links:** https://doi.org/10.5281/zenodo.24851427
 
+### 1. Quadratic Prime-Power Damping & Dirichlet Series Regularization
+* **English Title:** *Quadratic prime-power damping, multiplicative irreducibility, and Dirichlet series regularization: The functions Ψ_α and ψ_α*
+* **Spanish Title:** *Amortiguamiento cuadrático de potencias primas, irreducibilidad multiplicativa y regularización de series de Dirichlet: Las funciones Ψ_α y ψ_α*
+* **MSC 2020:** 11N37, 11M06, 11A25, 11N05
+* **Key Result:** Introduces the quadratic prime-power damping function (Ψ_α) and its Chebyshev-type summatory counterpart (ψ_α), proving strict multiplicativity, algebraic irreducibility over shifted zeta quotients, holomorphic continuation of the regularization factor 𝒢_α(s) to Re(s) > 1/2, Perron explicit formulas, and an O_α(x^{1/2+ε}) asymptotic law for additive binary correlations generalizing Mirsky's Theorem.
+* **Links:**  https://doi.org/10.5281/zenodo.25252359
 ---
 
 ## 🔗 Academic & Social Profiles
