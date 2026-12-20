@@ -34,6 +34,13 @@ Welcome to the official repository of formal mathematical papers introducing new
 * **MSC 2020:** 11N37, 11M06, 11A25, 11N05
 * **Key Result:** Introduces the quadratic prime-power damping function (Ψ_α) and its Chebyshev-type summatory counterpart (ψ_α), proving strict multiplicativity, algebraic irreducibility over shifted zeta quotients, holomorphic continuation of the regularization factor 𝒢_α(s) to Re(s) > 1/2, Perron explicit formulas, and an O_α(x^{1/2+ε}) asymptotic law for additive binary correlations generalizing Mirsky's Theorem.
 * **Links:**  https://doi.org/10.5281/zenodo.25252359
+
+### 5. Rational Nearest-Neighbor Coupling & the Gimel Product Operator
+* **English Title:** *Rational Nearest-Neighbor Coupling, Integral Normalization, and Absolute Convergence in Infinite Products: The Gimel Operator (ℶ)*
+* **Spanish Title:** *Acoplamiento racional de vecinos cercanos, normalización integral y convergencia absoluta en productos infinitos: El operador Guímel (ℶ)*
+* **MSC 2020:** 40A20, 11Y60, 26A06, 11B83
+* **Key Result:** Introduces the integrally normalized Gimel infinite product operator (ℶ) via nonlinear four-term rational coupling over [0, C^{-1}] governed by the asymptotic fixed point L ∈ ℝ \ {-1, 0, 1}, rigorously proving pole-free domain well-posedness, unitary asymptotic reduction of local factors, absolute convergence under polynomial decay |n_i - L| = O(i^{-1-δ}) (δ > 0), integral logarithmic power-series expansions, and singularity-free stability over consecutive prime ratios.
+* **Links:** https://doi.org/10.5281/zenodo.25459554
 ---
 
 ## 🔗 Academic & Social Profiles
