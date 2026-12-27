@@ -41,6 +41,13 @@ Welcome to the official repository of formal mathematical papers introducing new
 * **MSC 2020:** 40A20, 11Y60, 26A06, 11B83
 * **Key Result:** Introduces the integrally normalized Gimel infinite product operator (ℶ) via nonlinear four-term rational coupling over [0, C^{-1}] governed by the asymptotic fixed point L ∈ ℝ \ {-1, 0, 1}, rigorously proving pole-free domain well-posedness, unitary asymptotic reduction of local factors, absolute convergence under polynomial decay |n_i - L| = O(i^{-1-δ}) (δ > 0), integral logarithmic power-series expansions, and singularity-free stability over consecutive prime ratios.
 * **Links:** https://doi.org/10.5281/zenodo.25459554
+
+### 6. Damped Whittaker–Shannon Interpolation & Arbitrary-Order Legendre Extension
+* **English Title:** *Damped Whittaker–Shannon Interpolation, Gaussian Trigonometric Sums, and Arbitrary-Order Residues: Elementary and Global Real-Analytic Extension of the Legendre Symbol*
+* **Spanish Title:** *Interpolación de Whittaker–Shannon amortiguada, sumas trigonométricas de Gauss y residuos de orden arbitrario: Extensión elemental y real-analítica global del símbolo de Legendre*
+* **MSC 2020:** 11A15, 11L05, 26E05, 42A15
+* **Key Result:** Introduces two complementary operators—the Universal Elementary Symbol of Order $n$ ($\mathrm{leg}_n$) and the Global Real-Analytic Interpolation Operator ($\widetilde{\mathcal{L}}$)—to overcome the quadratic, odd-prime, and discrete restrictions of the classical Legendre symbol, rigorously proving discrete exactness over arbitrary power congruences $r^n \equiv a \pmod m$ for all $m \ge 2$, exact orthogonality over odd primes via Gaussian-damped Lagrange–sinc kernels, pointwise recovery of the classical symbol, global real analyticity $\mathcal{C}^{\omega}(\mathbb{R}^2)$, and analytic preservation of Gauss's Law of Quadratic Reciprocity.
+* **Links:** https://doi.org/10.5281/zenodo.25669212
 ---
 
 ## 🔗 Academic & Social Profiles
