@@ -118,12 +118,12 @@ input,textarea{padding:6px;border:1px solid #94a3b8;border-radius:4px;margin-top
     <div class="out" id="oth">—</div>
   </div>
 </div>
-
 <script>
-const OP=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
-const AP=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+const OP = new Array(3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97);
+const AP = new Array(2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97);
 function tab(id,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.btn').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');b.classList.add('on')}
 function ak(v){si.value+=v}
+  
 function evS(){try{os.textContent='Result: '+Function('"use strict";return('+si.value+')')()}catch(e){os.textContent='Error: '+e.message}}
 function cDir(){let s=+ds.value,a=+da.value,N=+dn.value,sum=0;if(s<=1)return;for(let n=2;n<=N;n++){let t=n,o=0;for(let p=2;p*p<=t;p++)while(t%p===0){o++;t/=p}if(t>1)o++;sum+=Math.pow(o,a)/Math.pow(n,s)}od.textContent='Sum ≈ '+sum.toFixed(6)}
 function mp(b,e,m){let r=1n,x=BigInt(b)%BigInt(m),y=BigInt(e),z=BigInt(m);if(x<0n)x+=z;while(y>0n){if(y%2n===1n)r=(r*x)%z;x=(x*x)%z;y/=2n}return Number(r)}
@@ -134,11 +134,8 @@ function cPsi(){let n=+pn.value,a=+pa.value,t=n,w=0;for(let p=2;pp<=t;p++){let v
 function cSig(){let a=+s1.value,b=+s2.value,g=(x,y)=>y===0?x:g(y,x%y);osg.textContent='κ = '+(a+b-g(Math.abs(a),Math.abs(b))-1)}
 function cHad(){oh.textContent='Residue = '+(-2Math.PI(+hg.value)).toFixed(6)}
 function cPam(){let C=+pc.value,k=+pk.value,ki=+pi.value,I=k/(k+5),H=(ki+.1)/(k+.1),p=1/(1+Math.exp(-5.5*(CI-.82H)));opm.textContent='P_amor = '+(p100).toFixed(2)+'%'}
-function cOrb(){let e=+oe.value,x=+ox.value,a=+oa.value,w=2Math.PI/24,dp=Math.asin(Math.min(1,x/(eww)));oob.textContent='S_orb = '+(Math.exp(-adp)100).toFixed(2)+'%'}
 function cBit(){let r=(+bp.value)(1-(+bd.value));obt.textContent='Rate = $'+r.toFixed(4)+' | Total = $'+(r(+ba.value)).toFixed(2)}
 function cCmi(){oci.textContent='Index ρ = '+Math.min(.999999,Math.max(0,(+cl.value)*(1-Math.log(+ce.value)))).toFixed(6)}
 function cMap(){omp.textContent='Savings = '+(((+mn.value)-(+mk.value))/(+mn.value)100).toFixed(2)+'%'}
 function cAli(){let dt=+at.value,k=+ak2.value,mu=dt/1400,f=1;for(let i=2;i<=k;i++)f=i;oal.textContent='P = '+((Math.pow(mu,k)Math.exp(-mu))/f100).toFixed(2)+'%'}
-function cThm(){try{let fn=new Function('x','return '+te.value),rows=[],c=0;for(let x=+t0.value;x<=+t1.value+1e-9&&c<20;x+=+ts.value){rows.push('x='+x.toFixed(2)+' -> f(x)='+fn(x).toFixed(6));c++}oth.textContent='=== '+tn.value+' ===\n'+tc.value+'\n\n'+rows.join('\n')}catch(e){oth.textContent='Error: '+e.message}}
-
-
+function cThm(){try{let fn=new Function('x','return '+te.value),rows=new Array(),c=0;for(let x=+t0.value;x<=+t1.value+1e-9&&c<20;x+=+ts.value){rows.push('x='+x.toFixed(2)+' -> f(x)='+fn(x).toFixed(6));c++}oth.textContent='=== '+tn.value+' ===\n'+tc.value+'\n\n'+rows.join('\n')}catch(e){oth.textContent='Error: '+e.message}}
