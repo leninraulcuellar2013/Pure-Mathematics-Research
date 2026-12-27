@@ -1,139 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cuellar Mathematical Operators Calculator</title>
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; background: #f8fafc; color: #0f172a; }
-    h1 { font-size: 1.5rem; border-bottom: 2px solid #cbd5e1; padding-bottom: 0.5rem; }
-    .card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-    .card h2 { margin-top: 0; font-size: 1.15rem; color: #1e293b; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
-    label { display: flex; flex-direction: column; font-size: 0.85rem; font-weight: 600; color: #475569; }
-    input { margin-top: 0.25rem; padding: 0.45rem; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.95rem; }
-    button { background: #2563eb; color: white; border: none; padding: 0.55rem 1rem; border-radius: 4px; font-weight: 600; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    .res { margin-top: 0.75rem; font-weight: 700; color: #0f172a; background: #f1f5f9; padding: 0.5rem 0.75rem; border-radius: 4px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuellar Math Lab (All 13 Papers)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:850px;margin:1rem auto;padding:0 1rem;background:#f8fafc;color:#0f172a}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:1rem 0}
+.btn{background:#e2e8f0;border:0;padding:8px 14px;border-radius:6px;font-weight:700;cursor:pointer}
+.btn.on{background:#2563eb;color:#fff}
+.sec{display:none}.sec.on{display:block}
+.card{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:1rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+label{font-size:12px;font-weight:700;color:#475569;display:flex;flex-direction:column}
+input,textarea{padding:6px;border:1px solid #94a3b8;border-radius:4px;margin-top:3px}
+.go{background:#2563eb;color:#fff;border:0;padding:7px 14px;border-radius:5px;font-weight:700;cursor:pointer}
+.out{margin-top:8px;background:#f1f5f9;padding:8px;border-radius:4px;font-family:monospace;white-space:pre-wrap;border-left:4px solid #2563eb}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.k{padding:8px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;font-weight:700}
+</style>
 </head>
 <body>
-  <h1>Cuellar Mathematical Operators — Interactive Calculator</h1>
-  <p>Author: <strong>Lenin Raúl Cuellar García</strong> (ORCID: 0009-0005-8275-1514)</p>
+<h2>Cuellar Mathematical Laboratory (13 Models + Scientific)</h2>
+<div class="tabs">
+  <button class="btn on" onclick="tab('s',this)">🧮 Scientific</button>
+  <button class="btn" onclick="tab('p',this)">∑ Pure Math (7)</button>
+  <button class="btn" onclick="tab('m',this)">🦄 Equestria (6)</button>
+  <button class="btn" onclick="tab('t',this)">✨ Create Theorem</button>
+</div>
 
-  <!-- 1. P_amor -->
+<div id="s" class="sec on">
   <div class="card">
-    <h2>1. Affective Bifurcation Probability — P<sub>amor</sub>(A, B)</h2>
-    <div class="grid">
-      <label>Complementarity (C)<input type="number" id="p_c" value="0.94" step="0.01"></label>
-      <label>Total Episodes (k<sub>AB</sub>)<input type="number" id="p_kab" value="120"></label>
-      <label>Institutional (k<sub>inst</sub>)<input type="number" id="p_kinst" value="14"></label>
+    <h3>Scientific Calculator</h3>
+    <input id="si" style="width:95%;font-family:monospace" placeholder="e.g. Math.sin(Math.PI/4) + Math.sqrt(167)">
+    <div class="pad">
+      <button class="k" onclick="ak('Math.sin(')">sin</button><button class="k" onclick="ak('Math.cos(')">cos</button>
+      <button class="k" onclick="ak('Math.log(')">ln</button><button class="k" onclick="si.value=''">C</button>
+      <button class="k" onclick="ak('Math.sqrt(')">√</button><button class="k" onclick="ak('**')">^</button>
+      <button class="k" onclick="ak('Math.PI')">π</button><button class="k" onclick="ak('/')">÷</button>
+      <button class="k" onclick="ak('7')">7</button><button class="k" onclick="ak('8')">8</button>
+      <button class="k" onclick="ak('9')">9</button><button class="k" onclick="ak('*')">×</button>
+      <button class="k" onclick="ak('4')">4</button><button class="k" onclick="ak('5')">5</button>
+      <button class="k" onclick="ak('6')">6</button><button class="k" onclick="ak('-')">−</button>
+      <button class="k" onclick="ak('1')">1</button><button class="k" onclick="ak('2')">2</button>
+      <button class="k" onclick="ak('3')">3</button><button class="k" onclick="ak('+')">+</button>
+      <button class="k" onclick="ak('0')">0</button><button class="k" onclick="ak('.')">.</button>
+      <button class="k" onclick="ak(')')">)</button><button class="k" style="background:#2563eb;color:#fff" onclick="evS()">=</button>
     </div>
-    <button onclick="calcPamor()">Calculate P<sub>amor</sub></button>
-    <div class="res" id="res_pamor">Result: —</div>
+    <div class="out" id="os">Result: —</div>
   </div>
+</div>
 
-  <!-- 2. leg_n -->
-  <div class="card">
-    <h2>2. Universal Legendre–Cuellar Symbol — leg<sub>n</sub>(a, m)</h2>
-    <div class="grid">
-      <label>Integer (a)<input type="number" id="leg_a" value="178"></label>
-      <label>Modulus (m ≥ 2)<input type="number" id="leg_m" value="25"></label>
-      <label>Order (n ≥ 1)<input type="number" id="leg_n" value="12345"></label>
-    </div>
-    <button onclick="calcLeg()">Calculate leg<sub>n</sub></button>
-    <div class="res" id="res_leg">Result: —</div>
+<div id="p" class="sec">
+  <div class="card"><b>1. Dirichlet Prime-Power Series ∑ Ω(n)^α n^-s</b>
+    <div class="grid"><label>s (&gt;1)<input id="ds" value="2"></label><label>α<input id="da" value="1"></label><label>N<input id="dn" value="2000"></label></div>
+    <button class="go" onclick="cDir()">Calc</button><div class="out" id="od">—</div>
   </div>
-
-  <!-- 3. lef -->
-  <div class="card">
-    <h2>3. Regularized Geometric-Logarithmic Operator — lef(x, y, k)</h2>
-    <div class="grid">
-      <label>x<input type="number" id="lef_x" value="167" step="any"></label>
-      <label>y<input type="number" id="lef_y" value="167" step="any"></label>
-      <label>k<input type="number" id="lef_k" value="167" step="any"></label>
-    </div>
-    <button onclick="calcLef()">Calculate lef</button>
-    <div class="res" id="res_lef">Result: —</div>
+  <div class="card"><b>2. Legendre Symbol leg_n(a,m) &amp; Continuous L̃(x,y)</b>
+    <div class="grid"><label>a/x<input id="la" value="178"></label><label>m/y<input id="lm" value="25"></label><label>n<input id="ln" value="12345"></label></div>
+    <button class="go" onclick="cLeg()">Calc</button><div class="out" id="ol">—</div>
   </div>
-
-  <!-- 4. Gimel -->
-  <div class="card">
-    <h2>4. Gimel Product Operator — ℶ<sub>m</sub> (Oscillating Family n<sub>i</sub> = L + θ(-1)<sup>i</sup>i<sup>-δ</sup>)</h2>
-    <div class="grid">
-      <label>Fixed Point (L)<input type="number" id="g_L" value="3" step="any"></label>
-      <label>Amplitude (θ)<input type="number" id="g_th" value="1" step="any"></label>
-      <label>Decay (δ)<input type="number" id="g_d" value="2" step="0.1"></label>
-      <label>Terms (m)<input type="number" id="g_m" value="1000"></label>
-    </div>
-    <button onclick="calcGimel()">Calculate ℶ<sub>m</sub></button>
-    <div class="res" id="res_gimel">Result: —</div>
+  <div class="card"><b>3. Regularized lef(x,y,k) &amp; Riemann Zeta-Base Ξ_ζ(s,x,k)</b>
+    <div class="grid"><label>x/s<input id="fx" value="167"></label><label>y/x<input id="fy" value="167"></label><label>k<input id="fk" value="167"></label></div>
+    <button class="go" onclick="cLef()">Calc</button><div class="out" id="of">—</div>
   </div>
+  <div class="card"><b>4. Gimel Product Operator ℶ_m (n₀ = 2)</b>
+    <div class="grid"><label>L<input id="gl" value="3"></label><label>θ<input id="gt" value="1"></label><label>δ<input id="gd" value="2"></label><label>m<input id="gm" value="1000"></label></div>
+    <button class="go" onclick="cGim()">Calc</button><div class="out" id="og">—</div>
+  </div>
+  <div class="card"><b>5. Prime-Power Damping Ψ_α(n)</b>
+    <div class="grid"><label>n<input id="pn" value="12"></label><label>α<input id="pa" value="1"></label></div>
+    <button class="go" onclick="cPsi()">Calc</button><div class="out" id="op">—</div>
+  </div>
+  <div class="card"><b>6. Sigma Integral Cuts κ(n1,n2)</b>
+    <div class="grid"><label>n1<input id="s1" value="12"></label><label>n2<input id="s2" value="18"></label></div>
+    <button class="go" onclick="cSig()">Calc</button><div class="out" id="osg">—</div>
+  </div>
+  <div class="card"><b>7. Hadamard Torsion Residue 𝒯_Had</b>
+    <div class="grid"><label>g(w)<input id="hg" value="1"></label></div>
+    <button class="go" onclick="cHad()">Calc</button><div class="out" id="oh">—</div>
+  </div>
+</div>
 
-  <script>
-    function calcPamor() {
-      const C = parseFloat(document.getElementById('p_c').value);
-      const kab = parseFloat(document.getElementById('p_kab').value);
-      const kinst = parseFloat(document.getElementById('p_kinst').value);
-      const I = kab / (kab + 5);
-      const H = (kinst + 0.1) / (kab + 0.1);
-      const z = 5.5 * (C * I - 0.82 * H);
-      const p = 1 / (1 + Math.exp(-z));
-      document.getElementById('res_pamor').textContent = `P_amor = ${(p * 100).toFixed(2)}% (${p > 0.5 ? 'Romantic / Supercritical' : 'Friendship / Subcritical'})`;
-    }
+<div id="m" class="sec">
+  <div class="card"><b>1. Affective Bifurcation P_amor</b>
+    <div class="grid"><label>C<input id="pc" value="0.94"></label><label>k_AB<input id="pk" value="120"></label><label>k_inst<input id="pi" value="14"></label></div>
+    <button class="go" onclick="cPam()">Calc</button><div class="out" id="opm">—</div>
+  </div>
+  <div class="card"><b>2. Orbital Stability S_orb</b>
+    <div class="grid"><label>η (1 or 2)<input id="oe" value="1"></label><label>ξ_max<input id="ox" value="0.0061"></label><label>α<input id="oa" value="0.66"></label></div>
+    <button class="go" onclick="cOrb()">Calc</button><div class="out" id="oob">—</div>
+  </div>
+  <div class="card"><b>3. Cuellar's Theorem (Bit PPP)</b>
+    <div class="grid"><label>Base $<input id="bp" value="0.50"></label><label>Wear δ<input id="bd" value="0.08"></label><label>Bits<input id="ba" value="100"></label></div>
+    <button class="go" onclick="cBit()">Calc</button><div class="out" id="obt">—</div>
+  </div>
+  <div class="card"><b>4. Cutie Mark Index ρ</b>
+    <div class="grid"><label>Talent L<input id="cl" value="0.75"></label><label>Entropy E<input id="ce" value="0.85"></label></div>
+    <button class="go" onclick="cCmi()">Calc</button><div class="out" id="oci">—</div>
+  </div>
+  <div class="card"><b>5. Cutie Map Energy Savings</b>
+    <div class="grid"><label>Total N<input id="mn" value="6"></label><label>Sent k<input id="mk" value="2"></label></div>
+    <button class="go" onclick="cMap()">Calc</button><div class="out" id="omp">—</div>
+  </div>
+  <div class="card"><b>6. Alicorn Natality (Poisson)</b>
+    <div class="grid"><label>Years Δt<input id="at" value="400"></label><label>Births k<input id="ak2" value="0"></label></div>
+    <button class="go" onclick="cAli()">Calc</button><div class="out" id="oal">—</div>
+  </div>
+</div>
 
-    function modPow(base, exp, mod) {
-      let res = 1n, b = BigInt(base) % BigInt(mod), e = BigInt(exp), m = BigInt(mod);
-      if (b < 0n) b += m;
-      while (e > 0n) {
-        if (e % 2n === 1n) res = (res * b) % m;
-        b = (b * b) % m;
-        e /= 2n;
-      }
-      return Number(res);
-    }
+<div id="t" class="sec">
+  <div class="card"><b>✨ Create &amp; Test My Own Theorem</b>
+    <div class="grid"><label>Name<input id="tn" value="My Operator"></label><label>Formula f(x) (JS Math)<input id="te" value="(x*x+1)/(x*x+x+1)*Math.cos(Math.PI/x)"></label></div>
+    <div class="grid"><label>Start x0<input id="t0" value="1"></label><label>End x1<input id="t1" value="10"></label><label>Step<input id="ts" value="1"></label></div>
+    <textarea id="tc" rows="2" style="width:95%">Converges to 1 as x grows.</textarea><br><br>
+    <button class="go" style="background:#7c3aed" onclick="cThm()">Verify Theorem</button>
+    <div class="out" id="oth">—</div>
+  </div>
+</div>
 
-    function calcLeg() {
-      const a = parseInt(document.getElementById('leg_a').value);
-      const m = parseInt(document.getElementById('leg_m').value);
-      const n = parseInt(document.getElementById('leg_n').value);
-      if (m < 2 || n < 1) return;
-      const target = ((a % m) + m) % m;
-      if (target === 0) {
-        document.getElementById('res_leg').textContent = 'leg_n(a, m) = 0 (Divisible)';
-        return;
-      }
-      let found = false;
-      for (let r = 0; r < m; r++) {
-        if (modPow(r, n, m) === target) { found = true; break; }
-      }
-      document.getElementById('res_leg').textContent = `leg_n(a, m) = ${found ? '+1 (Residue)' : '-1 (Non-residue)'}`;
-    }
+<script>
+const OP=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+const AP=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+function tab(id,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.btn').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');b.classList.add('on')}
+function ak(v){si.value+=v}
+function evS(){try{os.textContent='Result: '+Function('"use strict";return('+si.value+')')()}catch(e){os.textContent='Error: '+e.message}}
+function cDir(){let s=+ds.value,a=+da.value,N=+dn.value,sum=0;if(s<=1)return;for(let n=2;n<=N;n++){let t=n,o=0;for(let p=2;p*p<=t;p++)while(t%p===0){o++;t/=p}if(t>1)o++;sum+=Math.pow(o,a)/Math.pow(n,s)}od.textContent='Sum ≈ '+sum.toFixed(6)}
+function mp(b,e,m){let r=1n,x=BigInt(b)%BigInt(m),y=BigInt(e),z=BigInt(m);if(x<0n)x+=z;while(y>0n){if(y%2n===1n)r=(r*x)%z;x=(x*x)%z;y/=2n}return Number(r)}
+function cLeg(){let x=+la.value,y=+lm.value,n=+ln.value,a=Math.round(x),m=Math.round(y),ds='N/A';if(m>=2&&n>=1){let t=((a%m)+m)%m;if(t===0)ds='0';else{let c=0;for(let r=0;r<m;r++)if(mp(r,n,m)===t)c++;ds=(c>0?'+1':'-1')+' (N='+c+')'}}let lt=0;for(let p of OP){let u=(y-p)/2,sc=Math.abs(u)<1e-12?1:Math.sin(Math.PI*u)/(Math.PI*u),kp=sc*Math.exp(-((y-p)**2)),th=0;for(let r=1;r<p;r++)th+=Math.cos((2*Math.PI*r*r*x)/p-(Math.PI*(p-1))/4);lt+=kp*(th/Math.sqrt(p))}ol.textContent='leg_n = '+ds+'\nL̃(x,y) ≈ '+lt.toFixed(6)}
+function cLef(){let x=+fx.value,y=+fy.value,k=+fk.value,lf=(x**3*(xx+kk+1))/(xx+kk+1-x)+Math.log(yy+1)/Math.log(Math.PI),z=0,d=0,eu=1;for(let n=1;n<=400;n++)z+=Math.pow(n,-(xx+2));for(let n=1;n<=250;n++){let t=n,sq=1,ph=n;for(let p=2;pp<=t;p++)if(t%p===0){ph-=ph/p;t/=p;if(t%p===0){sq=0;break}}if(sq&&t>1)ph-=ph/t;if(sq)d+=ph/Math.pow(n,kk+3)}for(let p of AP)eu*=Math.pow(1-Math.exp(-yy)/Math.pow(p,xx+2),-1);of.textContent='lef = '+lf.toFixed(6)+'\nΞ_ζ ≈ '+(Math.log(1+d+eu)/Math.log(z)).toFixed(6)}
+function cGim(){let L=+gl.value,th=+gt.value,d=+gd.value,m=+gm.value,C=(L*(L+1))/(2L-2),n=i=>i===0?2:L+th((-1)i)*(i(-d)),p=1;for(let i=1;i<=m;i++)p*=((n(i)(n(i+1)+1))/(n(i+2)+n(i-1)-2))/C;og.textContent='ℶ_m ≈ '+p.toFixed(6)}
+function cPsi(){let n=+pn.value,a=+pa.value,t=n,w=0;for(let p=2;pp<=t;p++){let v=0;while(t%p===0){v++;t/=p}if(v>=2)w+=(v*(v-1)/2)Math.log(p)}op.textContent='Ψ_α = '+Math.exp(-aw).toFixed(6)}
+function cSig(){let a=+s1.value,b=+s2.value,g=(x,y)=>y===0?x:g(y,x%y);osg.textContent='κ = '+(a+b-g(Math.abs(a),Math.abs(b))-1)}
+function cHad(){oh.textContent='Residue = '+(-2Math.PI(+hg.value)).toFixed(6)}
+function cPam(){let C=+pc.value,k=+pk.value,ki=+pi.value,I=k/(k+5),H=(ki+.1)/(k+.1),p=1/(1+Math.exp(-5.5*(CI-.82H)));opm.textContent='P_amor = '+(p100).toFixed(2)+'%'}
+function cOrb(){let e=+oe.value,x=+ox.value,a=+oa.value,w=2Math.PI/24,dp=Math.asin(Math.min(1,x/(eww)));oob.textContent='S_orb = '+(Math.exp(-adp)100).toFixed(2)+'%'}
+function cBit(){let r=(+bp.value)(1-(+bd.value));obt.textContent='Rate = $'+r.toFixed(4)+' | Total = $'+(r(+ba.value)).toFixed(2)}
+function cCmi(){oci.textContent='Index ρ = '+Math.min(.999999,Math.max(0,(+cl.value)*(1-Math.log(+ce.value)))).toFixed(6)}
+function cMap(){omp.textContent='Savings = '+(((+mn.value)-(+mk.value))/(+mn.value)100).toFixed(2)+'%'}
+function cAli(){let dt=+at.value,k=+ak2.value,mu=dt/1400,f=1;for(let i=2;i<=k;i++)f=i;oal.textContent='P = '+((Math.pow(mu,k)Math.exp(-mu))/f100).toFixed(2)+'%'}
+function cThm(){try{let fn=new Function('x','return '+te.value),rows=[],c=0;for(let x=+t0.value;x<=+t1.value+1e-9&&c<20;x+=+ts.value){rows.push('x='+x.toFixed(2)+' -> f(x)='+fn(x).toFixed(6));c++}oth.textContent='=== '+tn.value+' ===\n'+tc.value+'\n\n'+rows.join('\n')}catch(e){oth.textContent='Error: '+e.message}}
 
-    function calcLef() {
-      const x = parseFloat(document.getElementById('lef_x').value);
-      const y = parseFloat(document.getElementById('lef_y').value);
-      const k = parseFloat(document.getElementById('lef_k').value);
-      const num = Math.pow(x, 3) * (x*x + k*k + 1);
-      const den = x*x + k*k + 1 - x;
-      const val = (num / den) + (Math.log(y*y + 1) / Math.log(Math.PI));
-      document.getElementById('res_lef').textContent = `lef(x, y, k) = ${val.toFixed(6)}`;
-    }
 
-    function calcGimel() {
-      const L = parseFloat(document.getElementById('g_L').value);
-      const th = parseFloat(document.getElementById('g_th').value);
-      const d = parseFloat(document.getElementById('g_d').value);
-      const m = parseInt(document.getElementById('g_m').value);
-      const C = (L * (L + 1)) / (2 * L - 2);
-      const n = (i) => L + th * Math.pow(-1, i) * Math.pow(i, -d);
-      let prod = 1;
-      for (let i = 1; i <= m; i++) {
-        const phi = (n(i) * (n(i + 1) + 1)) / (n(i + 2) + n(i - 1) - 2);
-        prod *= phi / C;
-      }
-      document.getElementById('res_gimel').textContent = `ℶ_${m} ≈ ${prod.toFixed(6)}`;
-    }
-  </script>
-</body>
-</html>
