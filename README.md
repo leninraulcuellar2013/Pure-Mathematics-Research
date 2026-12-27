@@ -48,6 +48,13 @@ Welcome to the official repository of formal mathematical papers introducing new
 * **MSC 2020:** 11A15, 11L05, 26E05, 42A15
 * **Key Result:** Introduces two complementary operators—the Universal Elementary Symbol of Order $n$ ($\mathrm{leg}_n$) and the Global Real-Analytic Interpolation Operator ($\widetilde{\mathcal{L}}$)—to overcome the quadratic, odd-prime, and discrete restrictions of the classical Legendre symbol, rigorously proving discrete exactness over arbitrary power congruences $r^n \equiv a \pmod m$ for all $m \ge 2$, exact orthogonality over odd primes via Gaussian-damped Lagrange–sinc kernels, pointwise recovery of the classical symbol, global real analyticity $\mathcal{C}^{\omega}(\mathbb{R}^2)$, and analytic preservation of Gauss's Law of Quadratic Reciprocity.
 * **Links:** https://doi.org/10.5281/zenodo.25669212
+
+### 7. Global Quadratic Regularization & Riemann Zeta-Base Operators
+* **English Title:** *Global Quadratic Regularization and Riemann Zeta-Base Logarithmic Operators: Real Analysis of the Independent Operators lef and $\Xi_{\zeta}$*
+* **Spanish Title:** *Regularización cuadrática global y operadores logarítmicos en base Zeta de Riemann: Análisis real de los operadores independientes lef y $\Xi_{\zeta}$*
+* **MSC 2020:** 11M06, 40A05, 11A25, 26E05, 11N05
+* **Key Result:** Introduces two independent globally real-analytic operators over $\mathbb{R}^3$—the quadratically regularized geometric-logarithmic operator $\mathrm{lef}(x,y,k)$ in base $\pi$ and the variable-base logarithmic operator $\Xi_{\zeta}(s,x,k)$ governed by $\zeta(s^2+2)$—rigorously proving global $\mathcal{C}^{\omega}(\mathbb{R}^3)$ analyticity, pole-free well-posedness avoiding $s=1$, Euler product factorizations, prime-gap asymptotic expansions, and central-axis reductions.
+* **Links:** https://doi.org/10.5281/zenodo.25673453
 ---
 
 ## 🔗 Academic & Social Profiles
