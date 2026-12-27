@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuellar Mathematical Operators Calculator</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; background: #f8fafc; color: #0f172a; }
+    h1 { font-size: 1.5rem; border-bottom: 2px solid #cbd5e1; padding-bottom: 0.5rem; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .card h2 { margin-top: 0; font-size: 1.15rem; color: #1e293b; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
+    label { display: flex; flex-direction: column; font-size: 0.85rem; font-weight: 600; color: #475569; }
+    input { margin-top: 0.25rem; padding: 0.45rem; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.95rem; }
+    button { background: #2563eb; color: white; border: none; padding: 0.55rem 1rem; border-radius: 4px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .res { margin-top: 0.75rem; font-weight: 700; color: #0f172a; background: #f1f5f9; padding: 0.5rem 0.75rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Cuellar Mathematical Operators — Interactive Calculator</h1>
+  <p>Author: <strong>Lenin Raúl Cuellar García</strong> (ORCID: 0009-0005-8275-1514)</p>
+
+  <!-- 1. P_amor -->
+  <div class="card">
+    <h2>1. Affective Bifurcation Probability — P<sub>amor</sub>(A, B)</h2>
+    <div class="grid">
+      <label>Complementarity (C)<input type="number" id="p_c" value="0.94" step="0.01"></label>
+      <label>Total Episodes (k<sub>AB</sub>)<input type="number" id="p_kab" value="120"></label>
+      <label>Institutional (k<sub>inst</sub>)<input type="number" id="p_kinst" value="14"></label>
+    </div>
+    <button onclick="calcPamor()">Calculate P<sub>amor</sub></button>
+    <div class="res" id="res_pamor">Result: —</div>
+  </div>
+
+  <!-- 2. leg_n -->
+  <div class="card">
+    <h2>2. Universal Legendre–Cuellar Symbol — leg<sub>n</sub>(a, m)</h2>
+    <div class="grid">
+      <label>Integer (a)<input type="number" id="leg_a" value="178"></label>
+      <label>Modulus (m ≥ 2)<input type="number" id="leg_m" value="25"></label>
+      <label>Order (n ≥ 1)<input type="number" id="leg_n" value="12345"></label>
+    </div>
+    <button onclick="calcLeg()">Calculate leg<sub>n</sub></button>
+    <div class="res" id="res_leg">Result: —</div>
+  </div>
+
+  <!-- 3. lef -->
+  <div class="card">
+    <h2>3. Regularized Geometric-Logarithmic Operator — lef(x, y, k)</h2>
+    <div class="grid">
+      <label>x<input type="number" id="lef_x" value="167" step="any"></label>
+      <label>y<input type="number" id="lef_y" value="167" step="any"></label>
+      <label>k<input type="number" id="lef_k" value="167" step="any"></label>
+    </div>
+    <button onclick="calcLef()">Calculate lef</button>
+    <div class="res" id="res_lef">Result: —</div>
+  </div>
+
+  <!-- 4. Gimel -->
+  <div class="card">
+    <h2>4. Gimel Product Operator — ℶ<sub>m</sub> (Oscillating Family n<sub>i</sub> = L + θ(-1)<sup>i</sup>i<sup>-δ</sup>)</h2>
+    <div class="grid">
+      <label>Fixed Point (L)<input type="number" id="g_L" value="3" step="any"></label>
+      <label>Amplitude (θ)<input type="number" id="g_th" value="1" step="any"></label>
+      <label>Decay (δ)<input type="number" id="g_d" value="2" step="0.1"></label>
+      <label>Terms (m)<input type="number" id="g_m" value="1000"></label>
+    </div>
+    <button onclick="calcGimel()">Calculate ℶ<sub>m</sub></button>
+    <div class="res" id="res_gimel">Result: —</div>
+  </div>
+
+  <script>
+    function calcPamor() {
+      const C = parseFloat(document.getElementById('p_c').value);
+      const kab = parseFloat(document.getElementById('p_kab').value);
+      const kinst = parseFloat(document.getElementById('p_kinst').value);
+      const I = kab / (kab + 5);
+      const H = (kinst + 0.1) / (kab + 0.1);
+      const z = 5.5 * (C * I - 0.82 * H);
+      const p = 1 / (1 + Math.exp(-z));
+      document.getElementById('res_pamor').textContent = `P_amor = ${(p * 100).toFixed(2)}% (${p > 0.5 ? 'Romantic / Supercritical' : 'Friendship / Subcritical'})`;
+    }
+
+    function modPow(base, exp, mod) {
+      let res = 1n, b = BigInt(base) % BigInt(mod), e = BigInt(exp), m = BigInt(mod);
+      if (b < 0n) b += m;
+      while (e > 0n) {
+        if (e % 2n === 1n) res = (res * b) % m;
+        b = (b * b) % m;
+        e /= 2n;
+      }
+      return Number(res);
+    }
+
+    function calcLeg() {
+      const a = parseInt(document.getElementById('leg_a').value);
+      const m = parseInt(document.getElementById('leg_m').value);
+      const n = parseInt(document.getElementById('leg_n').value);
+      if (m < 2 || n < 1) return;
+      const target = ((a % m) + m) % m;
+      if (target === 0) {
+        document.getElementById('res_leg').textContent = 'leg_n(a, m) = 0 (Divisible)';
+        return;
+      }
+      let found = false;
+      for (let r = 0; r < m; r++) {
+        if (modPow(r, n, m) === target) { found = true; break; }
+      }
+      document.getElementById('res_leg').textContent = `leg_n(a, m) = ${found ? '+1 (Residue)' : '-1 (Non-residue)'}`;
+    }
+
+    function calcLef() {
+      const x = parseFloat(document.getElementById('lef_x').value);
+      const y = parseFloat(document.getElementById('lef_y').value);
+      const k = parseFloat(document.getElementById('lef_k').value);
+      const num = Math.pow(x, 3) * (x*x + k*k + 1);
+      const den = x*x + k*k + 1 - x;
+      const val = (num / den) + (Math.log(y*y + 1) / Math.log(Math.PI));
+      document.getElementById('res_lef').textContent = `lef(x, y, k) = ${val.toFixed(6)}`;
+    }
+
+    function calcGimel() {
+      const L = parseFloat(document.getElementById('g_L').value);
+      const th = parseFloat(document.getElementById('g_th').value);
+      const d = parseFloat(document.getElementById('g_d').value);
+      const m = parseInt(document.getElementById('g_m').value);
+      const C = (L * (L + 1)) / (2 * L - 2);
+      const n = (i) => L + th * Math.pow(-1, i) * Math.pow(i, -d);
+      let prod = 1;
+      for (let i = 1; i <= m; i++) {
+        const phi = (n(i) * (n(i + 1) + 1)) / (n(i + 2) + n(i - 1) - 2);
+        prod *= phi / C;
+      }
+      document.getElementById('res_gimel').textContent = `ℶ_${m} ≈ ${prod.toFixed(6)}`;
+    }
+  </script>
+</body>
+</html>
