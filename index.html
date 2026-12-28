@@ -134,6 +134,7 @@
     <button style="background:#7c3aed;" onclick="testTheorem()">Verify My Theorem</button>
     <div class="res" id="res_theorem">Result: —</div>
   </div>
+
    <script>
     const ODD_P = new Array(3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97);
     const ALL_P = new Array(2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97);
@@ -291,15 +292,6 @@
         document.getElementById('res_theorem').textContent = `=== ${document.getElementById('th_name').value} ===\n${rows.join('\n')}`;
       } catch (e) { document.getElementById('res_theorem').textContent = 'Error: ' + e.message; }
     }
-     
-  <div class="card">
-    <h2>8B. Hyper-Factorial Tetration Operator — (x₀, …, xₖ)€ &amp; ℰ<sub>log</sub></h2>
-    <div class="grid">
-      <label>Tuple (x₀, x₁, …, xₖ) (min 4 values)<input type="text" id="eu_tup" value="1.5, 1.4, 1.3, 1.2"></label>
-    </div>
-    <button onclick="calcEuro()">Calculate € &amp; ℰ<sub>log</sub></button>
-    <div class="res" id="res_euro">Result: —</div>
-  </div>
-   </script>
+  </script>
 </body>
 </html>
