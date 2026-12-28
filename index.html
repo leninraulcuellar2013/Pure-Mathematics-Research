@@ -24,12 +24,9 @@
   <div class="card">
     <h2>0. Scientific Calculator</h2>
     <div class="grid">
-      <label>Expression (e.g. Math.sin(Math.PI/4) + Math.sqrt(167))<input type="text" id="sci_in" value="Math.sin(Math.PI/4) + Math.log(167)/Math.log(Math.PI)"></label>
+      <label>Expression<input type="text" id="sci_in" value="Math.sin(Math.PI/4) + Math.log(167)/Math.log(Math.PI)"></label>
     </div>
-    <button onclick="calcSci()">Calculate</button>
-    <div class="res" id="res_sci">Result: —</div>
-  </div>
-<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px;">
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:10px;">
       <button type="button" style="background:#e2e8f0;color:#0f172a;" onclick="sci_in.value+='Math.sin('">sin</button>
       <button type="button" style="background:#e2e8f0;color:#0f172a;" onclick="sci_in.value+='Math.cos('">cos</button>
       <button type="button" style="background:#e2e8f0;color:#0f172a;" onclick="sci_in.value+='Math.log('">ln</button>
@@ -55,7 +52,7 @@
       <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+=')'">)</button>
       <button type="button" onclick="calcSci()">=</button>
     </div>
-  <div class="card">
+    <div class="res" id="res_sci">Result: —</div>
     <h2>1. Affective Bifurcation Probability — P<sub>amor</sub>(A, B)</h2>
     <div class="grid">
       <label>Complementarity (C)<input type="number" id="p_c" value="0.94" step="0.01"></label>
