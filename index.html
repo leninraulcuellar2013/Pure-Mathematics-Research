@@ -292,14 +292,42 @@
       } catch (e) { document.getElementById('res_theorem').textContent = 'Error: ' + e.message; }
     }
      
+  function calcEuro() {
+      const parts = document.getElementById('eu_tup').value.split(',');
+      const x = new Array();
+      for (let i = 0; i < parts.length; i++) {
+        const val = parseFloat(parts[i].trim());
+        if (!isNaN(val) && val > 0) x.push(val);
+      }
+      const k = x.length - 1;
+      if (k < 3) {
+        document.getElementById('res_euro').textContent = 'Error: Enter at least 4 positive numbers (k ≥ 3) separated by commas.';
+        return;
+      }
+      const Sk = (k * (k + 1)) / 2;
+      let logProd = 0;
+      for (let i = 0; i < k; i++) {
+        logProd += Math.pow(x[i + 1], i + 1) * Math.log(x[i]);
+      }
+      let T1 = x[k];
+      for (let j = k - 1; j >= 1; j--) {
+        T1 = Math.pow(x[j], T1);
+      }
+      const Elog = logProd + Sk * T1 * Math.log(x[0]);
+      const euroVal = Math.exp(Elog) + 1;
+      const euroStr = isFinite(euroVal) ? euroVal.toFixed(6) : 'Overflow (> 10^308 — use ℰ_log)';
+      document.getElementById('res_euro').textContent = `k = ${k} (S_${k} = ${Sk}) | ℰ_log = ${Elog.toFixed(6)}\n(x₀,…,xₖ)€ = ${euroStr}`;
+    }
+  </script>
+
   <div class="card">
-    <h2>8B. Hyper-Factorial Tetration Operator — (x₀, …, xₖ)€ &amp; ℰ<sub>log</sub></h2>
+    <h2>10. Hyper-Factorial Tetration Operator — (x₀, …, xₖ)€ &amp; ℰ<sub>log</sub></h2>
     <div class="grid">
       <label>Tuple (x₀, x₁, …, xₖ) (min 4 values)<input type="text" id="eu_tup" value="1.5, 1.4, 1.3, 1.2"></label>
     </div>
     <button onclick="calcEuro()">Calculate € &amp; ℰ<sub>log</sub></button>
     <div class="res" id="res_euro">Result: —</div>
   </div>
-   </script>
 </body>
 </html>
+
