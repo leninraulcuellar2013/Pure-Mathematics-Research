@@ -29,7 +29,32 @@
     <button onclick="calcSci()">Calculate</button>
     <div class="res" id="res_sci">Result: —</div>
   </div>
-
+<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px;">
+      <button type="button" style="background:#e2e8f0;color:#0f172a;" onclick="sci_in.value+='Math.sin('">sin</button>
+      <button type="button" style="background:#e2e8f0;color:#0f172a;" onclick="sci_in.value+='Math.cos('">cos</button>
+      <button type="button" style="background:#e2e8f0;color:#0f172a;" onclick="sci_in.value+='Math.log('">ln</button>
+      <button type="button" style="background:#fee2e2;color:#991b1b;" onclick="sci_in.value=''">C</button>
+      <button type="button" style="background:#e2e8f0;color:#0f172a;" onclick="sci_in.value+='Math.sqrt('">√</button>
+      <button type="button" style="background:#e2e8f0;color:#0f172a;" onclick="sci_in.value+='**'">^</button>
+      <button type="button" style="background:#e2e8f0;color:#0f172a;" onclick="sci_in.value+='Math.PI'">π</button>
+      <button type="button" style="background:#dbeafe;color:#1e40af;" onclick="sci_in.value+='/'">÷</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='7'">7</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='8'">8</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='9'">9</button>
+      <button type="button" style="background:#dbeafe;color:#1e40af;" onclick="sci_in.value+='*'">×</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='4'">4</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='5'">5</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='6'">6</button>
+      <button type="button" style="background:#dbeafe;color:#1e40af;" onclick="sci_in.value+='-'">−</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='1'">1</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='2'">2</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='3'">3</button>
+      <button type="button" style="background:#dbeafe;color:#1e40af;" onclick="sci_in.value+='+'">+</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='0'">0</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+='.'">.</button>
+      <button type="button" style="background:#f1f5f9;color:#0f172a;" onclick="sci_in.value+=')'">)</button>
+      <button type="button" onclick="calcSci()">=</button>
+    </div>
   <div class="card">
     <h2>1. Affective Bifurcation Probability — P<sub>amor</sub>(A, B)</h2>
     <div class="grid">
