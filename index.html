@@ -121,7 +121,16 @@
   </div>
 
   <div class="card">
-    <h2>9. Create &amp; Test My Own Theorem</h2>
+    <h2>9. Hyper-Factorial Tetration Operator — (x₀, …, xₖ)€ &amp; ℰ<sub>log</sub></h2>
+    <div class="grid">
+      <label>Tuple (x₀, x₁, …, xₖ) (min 4 positive numbers)<input type="text" id="eu_tup" value="1.5, 1.4, 1.3, 1.2"></label>
+    </div>
+    <button onclick="calcEuro()">Calculate € &amp; ℰ<sub>log</sub></button>
+    <div class="res" id="res_euro">Result: —</div>
+  </div>
+
+  <div class="card">
+    <h2>10. Create &amp; Test My Own Theorem</h2>
     <div class="grid">
       <label>Theorem Name<input type="text" id="th_name" value="Cuellar Generalized Operator"></label>
       <label>Formula f(x)<input type="text" id="th_expr" value="(x*x+1)/(x*x+x+1)*Math.cos(Math.PI/x)"></label>
@@ -134,7 +143,8 @@
     <button style="background:#7c3aed;" onclick="testTheorem()">Verify My Theorem</button>
     <div class="res" id="res_theorem">Result: —</div>
   </div>
-   <script>
+
+  <script>
     const ODD_P = new Array(3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97);
     const ALL_P = new Array(2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97);
 
@@ -276,54 +286,11 @@
       document.getElementById('res_eq').textContent = `S_orb = ${sorb.toFixed(2)}% | Bit Rate = $${bitRate.toFixed(4)} | Cutie Mark ρ = ${rho.toFixed(4)}\nCutie Map (k=2/6) = 66.67% saving | P(0 Alicorns in ${dt}y) = ${p0Ali.toFixed(2)}%`;
     }
 
-    function testTheorem() {
-      try {
-        const fn = new Function('x', 'return ' + document.getElementById('th_expr').value);
-        const rows = new Array();
-        let c = 0;
-        const x0 = parseFloat(document.getElementById('th_start').value);
-        const x1 = parseFloat(document.getElementById('th_end').value);
-        const st = parseFloat(document.getElementById('th_step').value);
-        for (let x = x0; x <= x1 + 1e-9 && c < 15; x += st) {
-          rows.push(`x = ${x.toFixed(2)} -> f(x) = ${fn(x).toFixed(6)}`);
-          c++;
-        }
-        document.getElementById('res_theorem').textContent = `=== ${document.getElementById('th_name').value} ===\n${rows.join('\n')}`;
-      } catch (e) { document.getElementById('res_theorem').textContent = 'Error: ' + e.message; }
-    }
-     
-  function calcEuro() {
+    function calcEuro() {
       const parts = document.getElementById('eu_tup').value.split(',');
       const x = new Array();
       for (let i = 0; i < parts.length; i++) {
-        const val = parseFloat(parts[i].trim());
-        if (!isNaN(val) && val > 0) x.push(val);
-      }
-      const k = x.length - 1;
-      if (k < 3) {
-        document.getElementById('res_euro').textContent = 'Error: Enter at least 4 positive numbers (k ≥ 3) separated by commas.';
-        return;
-      }
-      const Sk = (k * (k + 1)) / 2;
-      let logProd = 0;
-      for (let i = 0; i < k; i++) {
-        logProd += Math.pow(x[i + 1], i + 1) * Math.log(x[i]);
-      }
-      let T1 = x[k];
-      for (let j = k - 1; j >= 1; j--) {
-        T1 = Math.pow(x[j], T1);
-      }
-      const Elog = logProd + Sk * T1 * Math.log(x[0]);
-      const euroVal = Math.exp(Elog) + 1;
-      const euroStr = isFinite(euroVal) ? euroVal.toFixed(6) : 'Overflow (> 10^308 — use ℰ_log)';
-      document.getElementById('res_euro').textContent = `k = ${k} (S_${k} = ${Sk}) | ℰ_log = ${Elog.toFixed(6)}\n(x₀,…,xₖ)€ = ${euroStr}`;
-    }
-  </script>
- function calcEuro() {
-      const parts = document.getElementById('eu_tup').value.split(',');
-      const x = new Array();
-      for (let i = 0; i < parts.length; i++) {
-        const val = parseFloat(parts.item(i).trim());
+        const val = parseFloat(parts.at(i).trim());
         if (!isNaN(val) && val > 0) x.push(val);
       }
       const k = x.length - 1;
@@ -345,16 +312,23 @@
       const euroStr = isFinite(euroVal) ? euroVal.toFixed(6) : 'Overflow (> 10^308 — use E_log)';
       document.getElementById('res_euro').textContent = `k = ${k} (S_${k} = ${Sk}) | E_log = ${Elog.toFixed(6)}\n(x0,...,xk)€ = ${euroStr}`;
     }
-  </script>
 
-  <div class="card">
-    <h2>10. Hyper-Factorial Tetration Operator — (x₀, …, xₖ)€ &amp; ℰ<sub>log</sub></h2>
-    <div class="grid">
-      <label>Tuple (x₀, x₁, …, xₖ) (min 4 values)<input type="text" id="eu_tup" value="1.5, 1.4, 1.3, 1.2"></label>
-    </div>
-    <button onclick="calcEuro()">Calculate € &amp; ℰ<sub>log</sub></button>
-    <div class="res" id="res_euro">Result: —</div>
-  </div>
+    function testTheorem() {
+      try {
+        const fn = new Function('x', 'return ' + document.getElementById('th_expr').value);
+        const rows = new Array();
+        let c = 0;
+        const x0 = parseFloat(document.getElementById('th_start').value);
+        const x1 = parseFloat(document.getElementById('th_end').value);
+        const st = parseFloat(document.getElementById('th_step').value);
+        for (let x = x0; x <= x1 + 1e-9 && c < 15; x += st) {
+          rows.push(`x = ${x.toFixed(2)} -> f(x) = ${fn(x).toFixed(6)}`);
+          c++;
+        }
+        document.getElementById('res_theorem').textContent = `=== ${document.getElementById('th_name').value} ===\n${rows.join('\n')}`;
+      } catch (e) { document.getElementById('res_theorem').textContent = 'Error: ' + e.message; }
+    }
+  </script>
 </body>
 </html>
 
